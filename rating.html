@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giffy</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/taffydb/taffy-min.js"></script>
+    <script src="js/global-taffy-sync.js" defer></script>
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="category.html">Category</a></li>
+          <li><a href="rating.html">Ratings</a></li>
+          <li><a href="likes.html">Likes</a></li>
+          <li><a href="add-gif.html">Add Gifs</a></li>
+        </ul>
+      </nav>
+      <hgroup>
+        <h1>Top Rated GIFs</h1>
+      </hgroup>
+    </header>
+    <main class="container">
+      <div id="topRatedGifs" class="card-style"></div>
+    </main>
+    <footer class="container neog-footer">
+      <small>
+        go from zero to hero at full stack development with
+        <a href="https://neog.camp">neog.camp</a>
+      </small>
+    </footer>
+    <script>
+      function gifCard(gif) {
+        return `<article class="article-style">
+          <img src="${gif.gif_url}" alt="${gif.title}" class="img-style" />
+          <h3 class="top-space-style">${gif.title}</h3>
+          <p>⭐ ${gif.rating}</p>
+        </article>`;
+      }
+      function displayTopRatedGifs() {
+        const container = document.getElementById("topRatedGifs");
+        const gifs = vibeBoardDB().get();
+        if (gifs.length === 0) {
+          container.innerHTML = `<p>No GIFs available.</p>`;
+          return;
+        }
+        let gifRating = "";
+
+        gifs.map((gif) => {
+          const rating = parseInt(gif.rating);
+          if (rating === 5 || rating === 4) {
+            gifRating += gifCard(gif);
+          }
+        });
+        if (gifRating === "") {
+          container.innerHTML = `<p>No GIFs with rating 5 or 4.</p>`;
+        } else {
+          container.innerHTML = gifRating;
+        }
+      }
+      document.addEventListener("DOMContentLoaded", displayTopRatedGifs);
+    </script>
+  </body>
+</html>
